@@ -10,4 +10,8 @@ export type Game = {
   cards: Card[];
 };
 
+export type MoveResult = {
+  match: boolean;
+};
+
 export type GameMode = "TRANSLATION";
