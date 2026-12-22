@@ -45,8 +45,13 @@ export default function Home() {
       {/* Mostrar el error si existe */}
       {error && <p className="mt-4 font-medium text-red-500">{error}</p>}
       <div className="mt-6">
+        {/* Si cambia el gameId, React crea un tablero nuevo y reinicia su estado local. */}
         {game ? (
-          <GameBoard cards={game.cards} gameId={game.gameId} />
+          <GameBoard
+            key={game.gameId}
+            cards={game.cards}
+            gameId={game.gameId}
+          />
         ) : (
           <p className="text-slate-500">Pulsa el botón para crear partida</p>
         )}
