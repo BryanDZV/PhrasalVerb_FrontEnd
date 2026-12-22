@@ -46,7 +46,7 @@ export default function Home() {
       {error && <p className="mt-4 font-medium text-red-500">{error}</p>}
       <div className="mt-6">
         {game ? (
-          <GameBoard cards={game.cards} />
+          <GameBoard cards={game.cards} gameId={game.gameId} />
         ) : (
           <p className="text-slate-500">Pulsa el botón para crear partida</p>
         )}
