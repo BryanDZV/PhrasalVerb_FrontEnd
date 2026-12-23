@@ -20,12 +20,11 @@ export default function Home() {
     //3. llamar a la API
     try {
       const response = await createGame("TRANSLATION", 2);
-      console.log("Response from API:", response);
       setGame(response);
     } catch (e) {
       //4. manejar el error de la API
       console.error("Error fetching createGame:", e);
-      setError("Error al crear la partida. Por favor, inténtalo de nuevo.");
+      setError("Error al crear la partida. Por favor, inténtalo más tarde.");
     } finally {
       //5. cargado el estado de loading a false
       setLoading(false);
@@ -43,10 +42,20 @@ export default function Home() {
       </button>
 
       {/* Mostrar el error si existe */}
-      {error && <p className="mt-4 font-medium text-red-500">{error}</p>}
+      {error && (
+        <p role="alert" className="mt-4 font-medium text-red-700">
+          {error}
+        </p>
+      )}
       <div className="mt-6">
+        {/* Si cambia el gameId, React crea un tablero nuevo y reinicia su estado local. */}
         {game ? (
-          <GameBoard cards={game.cards} />
+          <GameBoard
+            onResetGame={() => setGame(null)}
+            key={game.gameId}
+            cards={game.cards}
+            gameId={game.gameId}
+          />
         ) : (
           <p className="text-slate-500">Pulsa el botón para crear partida</p>
         )}
